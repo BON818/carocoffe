@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caro Coffee — Thước Phim Bình Yên Cho Người Hướng Nội</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Three.js cho Cinematic Background & Parallax 3D Effect -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f7f4ef;
+            color: #2c2520;
+            overflow-x: hidden;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f7f4ef;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a89276;
+        }
+        /* Marquee chuyển động mượt */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 40s linear infinite;
+        }
+        .study-mode-active {
+            background-color: #120f0d !important;
+            color: #e6dfd5 !important;
+            transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+    </style>
+</head>
+<body class="selection:bg-[#a89276] selection:text-white transition-colors duration-1000">
+
+    <!-- CANVAS PHIM ĐIỆN ẢNH: Khói, Mưa rơi qua kính & Hạt sáng xiên góc (Luôn hiển thị) -->
+    <canvas id="cinematic-canvas" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none opacity-60"></canvas>
+
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-[#f7f4ef]/70 backdrop-blur-md border-b border-[#2c2520]/5 px-6 lg:px-16 py-4 flex justify-between items-center transition-colors duration-1000" id="main-header">
+        <a href="#" class="font-serif text-xl font-semibold tracking-wider text-[#2c2520] transition-colors duration-1000" id="logo-text">
+            CARO <span class="text-xs font-sans font-light tracking-widest text-[#786c5f] ml-1">COFFEE</span>
+        </a>
+        <nav class="hidden md:flex space-x-8 text-xs tracking-widest uppercase font-medium text-[#2c2520]/70 transition-colors duration-1000" id="nav-links">
+            <a href="#about" class="hover:text-[#a89276] transition-colors">Ý tưởng</a>
+            <a href="#menu" class="hover:text-[#a89276] transition-colors">Thực đơn</a>
+            <a href="#ambience" class="hover:text-[#a89276] transition-colors">Góc ngồi</a>
+            <a href="#study-feature" class="hover:text-[#a89276] transition-colors">Study Mode</a>
+            <a href="#location" class="hover:text-[#a89276] transition-colors">Liên hệ</a>
+        </nav>
+        <a href="#location" class="border border-[#2c2520]/20 hover:bg-[#2c2520] hover:text-white text-[10px] font-bold tracking-widest uppercase px-5 py-2.5 rounded-sm transition-all duration-300">
+            Tìm Góc Yên Tĩnh
+        </a>
+    </header>
+
+    <!-- 1. HERO SECTION — THƯỚC PHIM NGẮN CHẬM RÃI -->
+    <section class="relative min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20 overflow-hidden">
+        <div class="z-10 max-w-3xl mx-auto space-y-6">
+            <span class="inline-block text-[10px] font-bold tracking-widest uppercase text-[#786c5f] border border-[#d1c7bd] px-4 py-1.5 rounded-full bg-[#f7f4ef]/50 backdrop-blur-xs">
+                <i data-lucide="eye-off" class="w-3 h-3 inline mr-1 text-[#a89276]"></i> Trốn khỏi sự ồn ã
+            </span>
+            <h1 class="font-serif text-5xl sm:text-7xl font-light tracking-tight text-[#2c2520] leading-tight transition-colors duration-1000" id="hero-title">
+                Caro Coffee — <br><span class="italic font-normal text-[#a89276]">A Quiet Place</span> for Thought
+            </h1>
+            <p class="text-sm md:text-base text-[#2c2520]/60 max-w-xl mx-auto font-light leading-relaxed transition-colors duration-1000" id="hero-desc">
+                Một quán nhỏ ẩn mình tại Hải Phòng. Nơi có làn khói cà phê ủ ấm, tiếng mưa rơi khẽ bên cửa kính mờ, dành riêng cho những dòng suy tư sâu lắng.
+            </p>
+            
+            <div class="pt-6 flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#about" class="w-full sm:w-auto px-6 py-3 bg-[#2c2520] text-white hover:bg-[#a89276] font-medium text-xs tracking-widest uppercase transition-all duration-300 rounded-xs">
+                    Bước Vào Không Gian
+                </a>
+                <a href="#menu" class="w-full sm:w-auto px-6 py-3 bg-white/40 border border-[#d1c7bd] text-[#2c2520] hover:bg-white font-medium text-xs tracking-widest uppercase transition-all duration-300 rounded-xs">
+                    Thực Đơn Điểm Nhấn
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 animate-bounce">
+            <span class="text-[9px] uppercase tracking-widest font-bold text-[#2c2520]/60">Cuộn để thấy chuyển động</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-[#a89276]"></i>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION — CÓ HÌNH ẢNH DI CHUYỂN KHI CUỘN (PARALLAX) -->
+    <section id="about" class="py-32 px-6 lg:px-16 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative">
+        <div class="lg:col-span-5 space-y-6 z-10">
+            <span class="text-[11px] font-bold tracking-widest uppercase text-[#a89276] flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#a89276]"></span> Khái Niệm Ẩn Mình
+            </span>
+            <h2 class="font-serif text-3xl md:text-4xl font-light text-[#2c2520] transition-colors duration-1000" id="about-title">
+                Không Gian Trú Ẩn Tại Gia Viên
+            </h2>
+            <p class="text-sm text-[#2c2520]/70 font-light leading-relaxed transition-colors duration-1000" id="about-desc">
+                Nằm khép mình tại ngõ nhỏ số 139 Lê Lợi, Caro được thiết kế tinh giản bằng gỗ và cây xanh nhạt. Chúng tôi không bật nhạc sôi động, không có những nhóm bạn nói cười quá lớn. Mọi thứ chuyển động trôi chảy mượt mà, tĩnh lặng như dòng thời gian đang ngừng lại để bạn hoàn thành cuốn sách của đời mình.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-2">
+                <span class="text-[10px] uppercase font-bold tracking-wider bg-white border border-[#d1c7bd]/60 text-[#a89276] px-3 py-1.5 rounded-xs">Introvert Badge UI</span>
+            </div>
+
+            <div class="pt-6 border-t border-[#d1c7bd]/40 flex items-center gap-4">
+                <div>
+                    <span class="font-serif text-3xl font-light text-[#2c2520] block transition-colors duration-1000" id="rating-num">4.4</span>
+                    <span class="text-[10px] text-[#a89276] block">★ ★ ★ ★ ☆</span>
+                </div>
+                <div class="text-xs text-[#2c2520]/50 font-light transition-colors duration-1000" id="rating-text">
+                    Được đánh giá cao bởi cộng đồng học sinh học tập tự do tại Hải Phòng nhờ không gian tuyệt đối tĩnh lặng.
+                </div>
+            </div>
+        </div>
+
+        <!-- Khối ảnh động dịch chuyển dựa theo thanh cuộn chuột (Scroll-driven effect) -->
+        <div class="lg:col-span-7 grid grid-cols-2 gap-6 relative" id="parallax-img-container">
+            <div class="space-y-6 transition-transform duration-300 ease-out" id="left-gallery-stack">
+                <div class="overflow-hidden rounded-xs shadow-md border border-white/20">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=600&q=80" alt="Góc bàn" class="w-full h-72 object-cover transform scale-105 hover:scale-100 transition-transform duration-1000">
+                </div>
+                <div class="overflow-hidden rounded-xs shadow-md border border-white/20">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" alt="Đèn chụp" class="w-full h-52 object-cover transform scale-105 hover:scale-100 transition-transform duration-1000">
+                </div>
+            </div>
+            <div class="space-y-6 pt-12 transition-transform duration-300 ease-out" id="right-gallery-stack">
+                <div class="overflow-hidden rounded-xs shadow-md border border-white/20">
+                    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80" alt="Hạt cà phê" class="w-full h-52 object-cover transform scale-105 hover:scale-100 transition-transform duration-1000">
+                </div>
+                <div class="overflow-hidden rounded-xs shadow-md border border-white/20">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Đọc sách" class="w-full h-72 object-cover transform scale-105 hover:scale-100 transition-transform duration-1000">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. MENU SECTION (HIGHLIGHTS) — SỬA ĐỔI TOÀN DIỆN THÀNH THƯỚC PHIM CÓ CHUYỂN ĐỘNG PARALLAX -->
+    <section id="menu" class="py-28 bg-[#fdfbf7] border-y border-[#d1c7bd]/20 overflow-hidden transition-colors duration-1000">
+        <div class="max-w-6xl mx-auto px-6 lg:px-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+                <div class="space-y-2">
+                    <span class="text-[10px] font-bold tracking-widest uppercase text-[#a89276] block" id="menu-sub-title">Signature Highlights</span>
+                    <h2 class="font-serif text-3xl md:text-4xl font-light text-[#2c2520] transition-colors duration-1000" id="menu-main-title">Những Giai Điệu Vị Giác Nổi Bật</h2>
+                </div>
+                <p class="text-xs text-[#2c2520]/50 max-w-xs font-light leading-relaxed transition-colors duration-1000" id="menu-desc-text">
+                    Được tinh tuyển và thử nghiệm hàng trăm lần để mang lại sự cân bằng hoàn hảo cho tâm trí khi học tập và làm việc.
+                </p>
+            </div>
+
+            <!-- Grid danh sách món ăn chuyển động sole nhau khi cuộn -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12" id="highlights-container">
+                
+                <!-- Món 1: Cà Phê Trứng -->
+                <div class="space-y-4 group transition-transform duration-300 ease-out highlight-item" data-speed="-0.03">
+                    <div class="overflow-hidden rounded-xs bg-[#2c2520] aspect-[3/4] relative shadow-md">
+                        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" alt="Cà Phê Trứng" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 filter grayscale group-hover:grayscale-0">
+                        <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 via-black/20 to-transparent text-white">
+                            <span class="text-[9px] uppercase tracking-widest font-bold text-[#a89276]">Best Seller</span>
+                            <h3 class="font-serif text-xl font-light mt-1">Cà Phê Trứng</h3>
+                            <span class="text-xs opacity-60 font-sans block mt-1">₫45,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Món 2: Trà Sữa Nướng Và Chocomint -->
+                <div class="space-y-4 group transition-transform duration-300 ease-out highlight-item sm:pt-12" data-speed="0.02">
+                    <div class="overflow-hidden rounded-xs bg-[#2c2520] aspect-[3/4] relative shadow-md">
+                        <img src="https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=600&q=80" alt="Trà Sữa Nướng Và Chocomint" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 filter grayscale group-hover:grayscale-0">
+                        <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 via-black/20 to-transparent text-white">
+                            <span class="text-[9px] uppercase tracking-widest font-bold text-[#a89276]">Refreshing</span>
+                            <h3 class="font-serif text-xl font-light mt-1">Trà Sữa Nướng & Chocomint</h3>
+                            <span class="text-xs opacity-60 font-sans block mt-1">₫42,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Món 3: Sen Đá -->
+                <div class="space-y-4 group transition-transform duration-300 ease-out highlight-item lg:pt-24" data-speed="-0.04">
+                    <div class="overflow-hidden rounded-xs bg-[#2c2520] aspect-[3/4] relative shadow-md">
+                        <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80" alt="Sen Đá" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 filter grayscale group-hover:grayscale-0">
+                        <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 via-black/20 to-transparent text-white">
+                            <span class="text-[9px] uppercase tracking-widest font-bold text-[#a89276]">Green Space</span>
+                            <h3 class="font-serif text-xl font-light mt-1">Trà Sen Đá Thơm Mát</h3>
+                            <span class="text-xs opacity-60 font-sans block mt-1">₫25,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Món 4: Caramel Đá Xay -->
+                <div class="space-y-4 group transition-transform duration-300 ease-out highlight-item" data-speed="0.03">
+                    <div class="overflow-hidden rounded-xs bg-[#2c2520] aspect-[3/4] relative shadow-md">
+                        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80" alt="Caramel Đá Xay" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 filter grayscale group-hover:grayscale-0">
+                        <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 via-black/20 to-transparent text-white">
+                            <span class="text-[9px] uppercase tracking-widest font-bold text-[#a89276]">Sweet & Ice</span>
+                            <h3 class="font-serif text-xl font-light mt-1">Caramel Đá Xay</h3>
+                            <span class="text-xs opacity-60 font-sans block mt-1">₫48,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Món 5: Mocha Đá Xay -->
+                <div class="space-y-4 group transition-transform duration-300 ease-out highlight-item sm:pt-12" data-speed="-0.02">
+                    <div class="overflow-hidden rounded-xs bg-[#2c2520] aspect-[3/4] relative shadow-md">
+                        <img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=600&q=80" alt="Mocha Đá Xay" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 filter grayscale group-hover:grayscale-0">
+                        <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 via-black/20 to-transparent text-white">
+                            <span class="text-[9px] uppercase tracking-widest font-bold text-[#a89276]">Coffee & Cocoa</span>
+                            <h3 class="font-serif text-xl font-light mt-1">Mocha Đá Xay</h3>
+                            <span class="text-xs opacity-60 font-sans block mt-1">₫48,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Món 6: Kem -->
+                <div class="space-y-4 group transition-transform duration-300 ease-out highlight-item lg:pt-24" data-speed="0.04">
+                    <div class="overflow-hidden rounded-xs bg-[#2c2520] aspect-[3/4] relative shadow-md">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80" alt="Kem" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 filter grayscale group-hover:grayscale-0">
+                        <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/80 via-black/20 to-transparent text-white">
+                            <span class="text-[9px] uppercase tracking-widest font-bold text-[#a89276]">Dessert</span>
+                            <h3 class="font-serif text-xl font-light mt-1">Kem Ngọt Mát Lạnh</h3>
+                            <span class="text-xs opacity-60 font-sans block mt-1">₫30,000</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SPACE / AMBIENCE SECTION -->
+    <section id="ambience" class="py-24 max-w-6xl mx-auto px-6 lg:px-16 space-y-12">
+        <div class="text-center md:text-left">
+            <span class="text-xs font-bold tracking-widest uppercase text-[#a89276]">Cam kết yên lặng</span>
+            <h2 class="font-serif text-3xl font-light text-[#2c2520] transition-colors duration-1000" id="ambience-title">Khu Vực Tự Học Chuẩn Mực</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white/40 border border-[#d1c7bd]/30 p-6 rounded-xs">
+                <span class="text-[9px] bg-[#2c2520] text-white px-2 py-0.5 rounded-sm uppercase tracking-wider">Best for studying</span>
+                <h3 class="font-serif text-lg font-medium mt-3 mb-1">Bàn đơn có ổ cắm</h3>
+                <p class="text-xs text-gray-500 font-light">Mỗi góc bàn được bố trí hệ thống đèn rọi dịu nhẹ riêng biệt, bảo vệ mắt.</p>
+            </div>
+            <div class="bg-white/40 border border-[#d1c7bd]/30 p-6 rounded-xs">
+                <span class="text-[9px] bg-[#786c5f] text-white px-2 py-0.5 rounded-sm uppercase tracking-wider">Low noise level</span>
+                <h3 class="font-serif text-lg font-medium mt-3 mb-1">Môi trường dưới 40dB</h3>
+                <p class="text-xs text-gray-500 font-light">Khách hàng tuân thủ quy tắc giữ trật tự chung, nói khẽ cười duyên.</p>
+            </div>
+            <div class="bg-white/40 border border-[#d1c7bd]/30 p-6 rounded-xs">
+                <span class="text-[9px] bg-[#a89276] text-white px-2 py-0.5 rounded-sm uppercase tracking-wider">Solo-friendly</span>
+                <h3 class="font-serif text-lg font-medium mt-3 mb-1">Góc ban công ngắm mưa</h3>
+                <p class="text-xs text-gray-500 font-light">Vừa nhâm nhi trà nóng vừa thả hồn nhìn dòng người trôi lướt bên ngoài.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. REVIEWS MARQUEE -->
+    <section class="py-24 bg-white border-y border-[#d1c7bd]/30 overflow-hidden">
+        <div class="animate-marquee flex gap-6">
+            <div class="w-80 bg-[#f7f4ef] p-6 rounded-xs border border-gray-100">
+                <div class="text-[#a89276] text-xs mb-2">★★★★★</div>
+                <p class="text-xs font-light">“Không gian yên tĩnh, vô cùng thích hợp cho dân hướng nội thích đi một mình học bài.”</p>
+            </div>
+            <div class="w-80 bg-[#f7f4ef] p-6 rounded-xs border border-gray-100">
+                <div class="text-[#a89276] text-xs mb-2">★★¼☆☆</div>
+                <p class="text-xs font-light">“Nước uống ở mức tạm ổn, không quá đặc sắc nhưng không gian chấm 10 điểm tuyệt đối.”</p>
+            </div>
+            <div class="w-80 bg-[#f7f4ef] p-6 rounded-xs border border-gray-100">
+                <div class="text-[#a89276] text-xs mb-2">★★★★★</div>
+                <p class="text-xs font-light">“Quán cải tiến decor tối giản hơn xưa nhìn thích hẳn, ấm cúng và bớt ồn hơn hẳn.”</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. INTERACTIVE STUDY MODE -->
+    <section id="study-feature" class="py-24 max-w-xl mx-auto px-6 text-center space-y-6">
+        <h2 class="font-serif text-2xl font-light transition-colors duration-1000" id="study-title">Thử Chế Độ Tập Trung (Study Mode)</h2>
+        <div class="flex justify-center items-center gap-4">
+            <span class="text-xs font-bold uppercase transition-colors duration-1000" id="txt-off">OFF</span>
+            <button onclick="toggleStudyMode()" id="study-toggle-btn" class="w-14 h-7 bg-gray-300 rounded-full p-1 cursor-pointer transition-all">
+                <div class="w-5 h-5 bg-white rounded-full transition-transform transform translate-x-0" id="toggle-circle"></div>
+            </button>
+            <span class="text-xs font-bold uppercase text-[#a89276] opacity-40 transition-colors duration-1000" id="txt-on">ON</span>
+        </div>
+        <div class="bg-white/60 border border-[#d1c7bd]/50 p-6 rounded-xs shadow-2xs" id="focus-panel">
+            <div class="font-serif text-3xl font-light tracking-widest text-gray-700 transition-colors duration-1000" id="timer-display">25:00</div>
+            <span class="text-[9px] uppercase tracking-widest text-gray-400 block mt-1 transition-colors duration-1000" id="timer-sub">Mô Phỏng Đồng Hồ Pomodoro</span>
+            <p class="text-[11px] text-emerald-600 font-bold mt-2 font-sans" id="noise-indicator">Noise Level: 35dB — Low Sound</p>
+        </div>
+    </section>
+
+    <!-- 7. LOCATION SECTION -->
+    <section id="location" class="py-24 max-w-6xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-6">
+            <h2 class="font-serif text-3xl font-light transition-colors duration-1000" id="loc-title">Tìm Về Sự Tĩnh Lặng</h2>
+            <div class="text-xs space-y-4 font-light">
+                <p id="loc-addr"><strong class="font-bold uppercase tracking-wider text-[#a89276] block text-[9px]">Địa chỉ:</strong> 139 P. Lê Lợi, Gia Viên, Ngô Quyền, Hải Phòng, Việt Nam</p>
+                <p id="loc-time"><strong class="font-bold uppercase tracking-wider text-[#a89276] block text-[9px]">Giờ mở cửa:</strong> Mở cửa: 07:30 AM — Đóng ban tối</p>
+                <p id="loc-phone"><strong class="font-bold uppercase tracking-wider text-[#a89276] block text-[9px]">Hotline:</strong> +84 946 633 220</p>
+            </div>
+            <div class="pt-2">
+                <a href="https://maps.google.com/?q=139+Lê+Lợi,+Hải+Phòng" target="_blank" class="px-5 py-3 bg-[#2c2520] text-white hover:bg-[#a89276] text-[10px] font-bold tracking-widest uppercase transition-colors rounded-xs">Mở bản đồ thực tế</a>
+            </div>
+        </div>
+        <div class="lg:col-span-7 h-72 bg-[#eadecc] rounded-xs relative border border-[#d1c7bd]/60 overflow-hidden filter grayscale">
+            <div class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80');"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+                <i data-lucide="map-pin" class="w-6 h-6 text-[#2c2520] animate-bounce"></i>
+                <span class="text-[9px] bg-white font-bold px-2 py-0.5 rounded-sm mt-1 border">CARO COFFEE</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#2c2520] text-white/40 py-12 px-6 text-center text-xs border-t border-white/5 font-light">
+        <p class="font-serif tracking-wider text-white text-sm">CARO COFFEE</p>
+        <p class="text-[10px] text-white/20 mt-2">&copy; 2026 Caro Coffee Hải Phòng. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT ANIMATION CORE ENGINE -->
+    <script>
+        lucide.createIcons();
+
+        // 1. THREE.JS CINEMATIC BACKGROUND: Luồng sáng xiên, khói mờ bốc nhẹ & hạt mưa
+        const canvas = document.getElementById('cinematic-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // Khởi tạo các nhóm hạt chuyển động độc lập
+        const particleCount = 200;
+        const geometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(particleCount * 3);
+        const speeds = [];
+
+        for(let i = 0; i < particleCount; i++) {
+            positions[i*3] = (Math.random() - 0.5) * 6;      // X
+            positions[i*3+1] = (Math.random() - 0.5) * 6;    // Y (Chiều cao)
+            positions[i*3+2] = (Math.random() - 0.5) * 4;    // Z (Chiều sâu)
+            
+            speeds.push({
+                y: 0.002 + Math.random() * 0.005, // Chạy lên như làn khói mờ
+                x: (Math.random() - 0.5) * 0.002
+            });
+        }
+
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const material = new THREE.PointsMaterial({
+            size: 0.05,
+            color: 0xa89276,
+            transparent: true,
+            opacity: 0.4
+        });
+
+        const particleSystem = new THREE.Points(geometry, material);
+        scene.add(particleSystem);
+        camera.position.z = 3;
+
+        // Thêm một khối đa diện đại diện cho hạt cà phê trừu tượng xoay theo thanh cuộn chuột (Parallax)
+        const nodeGeometry = new THREE.IcosahedronGeometry(0.6, 1);
+        const nodeMaterial = new THREE.MeshBasicMaterial({ color: 0xa89276, wireframe: true, transparent: true, opacity: 0.07 });
+        const abstractNode = new THREE.Mesh(nodeGeometry, nodeMaterial);
+        abstractNode.position.set(1.5, -1, 0);
+        scene.add(abstractNode);
+
+        // Vòng lặp Render hình ảnh chuyển động điện ảnh siêu mượt
+        const animateCinematic = () => {
+            const posArray = particleSystem.geometry.attributes.position.array;
+            
+            for(let i = 0; i < particleCount; i++) {
+                // Hạt khói/mưa di chuyển chậm lên trên và hơi nghiêng nhẹ góc phòng
+                posArray[i*3+1] += speeds[i].y;
+                posArray[i*3] += speeds[i].x;
+
+                // Nếu hạt bay vượt quá giới hạn màn hình, đưa quay trở lại đáy để tạo chu trình lặp vô hạn
+                if(posArray[i*3+1] > 3) {
+                    posArray[i*3+1] = -3;
+                    posArray[i*3] = (Math.random() - 0.5) * 6;
+                }
+            }
+            particleSystem.geometry.attributes.position.needsUpdate = true;
+            
+            // Xoay khối trừu tượng tự nhiên
+            abstractNode.rotation.y += 0.002;
+
+            renderer.render(scene, camera);
+            requestAnimationFrame(animateCinematic);
+        };
+        animateCinematic();
+
+        // 2. KỸ THUẬT PARALLAX SCROLL DI CHUYỂN ẢNH THỰC TẾ KHI KÉO CHUỘT
+        const leftStack = document.getElementById('left-gallery-stack');
+        const rightStack = document.getElementById('right-gallery-stack');
+
+        window.addEventListener('scroll', () => {
+            const scrollValue = window.scrollY;
+            
+            // Di chuyển khối ảnh của phần About
+            if(leftStack) {
+                leftStack.style.transform = `translateY(-${scrollValue * 0.06}px)`;
+            }
+            if(rightStack) {
+                rightStack.style.transform = `translateY(${scrollValue * 0.04}px)`;
+            }
+
+            // DI CHUYỂN CÁC THẺ MENU HIGHLIGHTS SO LE NHAU THEO TRỤC DỌC
+            const highlightItems = document.querySelectorAll('.highlight-item');
+            highlightItems.forEach(item => {
+                const speed = parseFloat(item.getAttribute('data-speed')) || 0;
+                item.style.transform = `translateY(${scrollValue * speed}px)`;
+            });
+
+            // Xoay và đẩy khối hình 3D nền của ThreeJS chuyển động đồng bộ theo thanh cuộn chuột
+            if(abstractNode) {
+                abstractNode.rotation.x = scrollValue * 0.003;
+                abstractNode.rotation.z = scrollValue * 0.001;
+                abstractNode.position.y = -1 + (scrollValue * 0.0015);
+            }
+        });
+
+        // 3. TỰ ĐỘNG PHẢN HỒI CO GIÃN KHUNG HÌNH (RESPONSIVE RENDER)
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // 4. INTERACTIVE STUDY MODE ENGINE
+        let isStudyMode = false;
+        function toggleStudyMode() {
+            isStudyMode = !isStudyMode;
+            const body = document.body;
+            const circle = document.getElementById('toggle-circle');
+            const btn = document.getElementById('study-toggle-btn');
+            const header = document.getElementById('main-header');
+            const panel = document.getElementById('focus-panel');
+            const noise = document.getElementById('noise-indicator');
+            
+            const ids = ['logo-text', 'nav-links', 'hero-title', 'hero-desc', 'about-title', 'about-desc', 'rating-num', 'rating-text', 'menu-main-title', 'menu-sub-title', 'menu-desc-text', 'ambience-title', 'study-title', 'timer-display', 'timer-sub', 'loc-title', 'loc-addr', 'loc-time', 'loc-phone', 'txt-off', 'txt-on'];
+
+            if(isStudyMode) {
+                body.classList.add('study-mode-active');
+                circle.classList.add('translate-x-7');
+                btn.classList.replace('bg-gray-300', 'bg-[#a89276]');
+                header.className = "fixed top-0 left-0 w-full z-50 bg-[#120f0d]/90 backdrop-blur-md border-b border-white/5 px-6 lg:px-16 py-4 flex justify-between items-center transition-colors duration-1000";
+                panel.classList.replace('bg-white/60', 'bg-black/40');
+                panel.classList.add('border-white/10');
+                noise.innerText = "Noise Level: 25dB — Absolute Quiet Mode";
+                noise.className = "text-amber-500 font-bold mt-2 font-sans";
+                material.color.setHex(0xe6dfd5); // Đổi hạt bụi sang màu sáng ấm nổi bật ban đêm
+
+                ids.forEach(id => { const el = document.getElementById(id); if(el) el.style.color = '#e6dfd5'; });
+                document.getElementById('txt-on').classList.remove('opacity-40');
+                document.getElementById('txt-off').classList.add('opacity-40');
+            } else {
+                body.classList.remove('study-mode-active');
+                circle.classList.remove('translate-x-7');
+                btn.classList.replace('bg-[#a89276]', 'bg-gray-300');
+                header.className = "fixed top-0 left-0 w-full z-50 bg-[#f7f4ef]/70 backdrop-blur-md border-b border-[#2c2520]/5 px-6 lg:px-16 py-4 flex justify-between items-center transition-colors duration-1000";
+                panel.classList.replace('bg-black/40', 'bg-white/60');
+                panel.classList.remove('border-white/10');
+                noise.innerText = "Noise Level: 35dB — Low Sound";
+                noise.className = "text-emerald-600 font-bold mt-2 font-sans";
+                material.color.setHex(0xa89276);
+
+                ids.forEach(id => { const el = document.getElementById(id); if(el) el.style.color = ''; });
+                document.getElementById('txt-on').classList.add('opacity-40');
+                document.getElementById('txt-off').classList.remove('opacity-40');
+            }
+        }
+    </script>
+</body>
+</html>
